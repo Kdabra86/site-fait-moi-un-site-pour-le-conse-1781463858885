@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rebond Pro — Conseil en Retour à l'Emploi</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bleu:#0B3D5B;--bleu-clair:#1A6B8A;--accent:#E8913A;--fond:#F7F5F0;--texte:#2C2C2C;--clair:#6B7280}
+body{font-family:'DM Sans',sans-serif;color:var(--texte);background:var(--fond);line-height:1.7}
+h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.2}
+a{text-decoration:none;color:inherit}
+nav{position:fixed;top:0;width:100%;background:rgba(11,61,91,.97);backdrop-filter:blur(8px);z-index:100;padding:.8rem 2rem;display:flex;justify-content:space-between;align-items:center}
+nav .logo{color:#fff;font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700}
+nav .logo span{color:var(--accent)}
+nav ul{list-style:none;display:flex;gap:2rem}
+nav a{color:rgba(255,255,255,.85);font-weight:500;font-size:.95rem;transition:color .2s}
+nav a:hover{color:var(--accent)}
+.menu-btn{display:none;background:none;border:none;color:#fff;font-size:1.5rem;cursor:pointer}
+.hero{min-height:100vh;background:linear-gradient(135deg,var(--bleu) 0%,var(--bleu-clair) 100%);display:flex;align-items:center;padding:6rem 2rem 4rem}
+.hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.hero h1{color:#fff;font-size:clamp(2rem,5vw,3.2rem);margin-bottom:1.2rem}
+.hero h1 span{color:var(--accent)}
+.hero p{color:rgba(255,255,255,.85);font-size:1.1rem;margin-bottom:2rem;max-width:480px}
+.btn{display:inline-block;padding:.9rem 2rem;border-radius:8px;font-weight:700;font-size:1rem;transition:transform .2s,box-shadow .2s;cursor:pointer;border:none}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-secondary{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.4);margin-left:.8rem}
+.hero-img{width:100%;border-radius:16px;object-fit:cover;aspect-ratio:4/3}
+.section{padding:5rem 2rem;max-width:1100px;margin:0 auto}
+.section-label{color:var(--accent);font-weight:700;text-transform:uppercase;font-size:.85rem;letter-spacing:2px;margin-bottom:.5rem}
+.section h2{font-size:clamp(1.6rem,4vw,2.4rem);color:var(--bleu);margin-bottom:1rem}
+.section>p{color:var(--clair);max-width:680px;font-size:1.05rem;margin-bottom:2.5rem}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.service-card{background:#fff;border-radius:12px;padding:2rem;border:1px solid #e5e2db;transition:transform .2s,box-shadow .2s}
+.service-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(11,61,91,.1)}
+.service-card .icon{width:52px;height:52px;border-radius:10px;background:linear-gradient(135deg,var(--bleu),var(--bleu-clair));display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.3rem;margin-bottom:1.2rem}
+.service-card h3{font-size:1.15rem;color:var(--bleu);margin-bottom:.6rem}
+.service-card p{color:var(--clair);font-size:.95rem}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.about-img{width:100%;border-radius:12px;object-fit:cover;aspect-ratio:3/4}
+.about-text p{color:var(--clair);margin-bottom:1rem;font-size:1rem}
+.chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.chiffre{text-align:center;padding:1rem;background:#fff;border-radius:10px;border:1px solid #e5e2db}
+.chiffre .nb{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--accent);font-weight:700}
+.chiffre .lbl{font-size:.8rem;color:var(--clair);margin-top:.2rem}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;counter-reset:etape}
+.etape{background:#fff;padding:1.8rem;border-radius:12px;border:1px solid #e5e2db;position:relative;padding-top:3.5rem}
+.etape::before{counter-increment:etape;content:counter(etape);position:absolute;top:-1px;left:1.5rem;background:var(--bleu);color:#fff;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.95rem}
+.etape h3{font-size:1.05rem;color:var(--bleu);margin-bottom:.5rem}
+.etape p{color:var(--clair);font-size:.92rem}
+.temoignages{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+.temoignage{background:#fff;padding:2rem;border-radius:12px;border:1px solid #e5e2db}
+.temoignage .etoiles{color:var(--accent);margin-bottom:.8rem}
+.temoignage blockquote{color:var(--texte);font-style:italic;margin-bottom:1rem;font-size:.95rem}
+.temoignage .auteur{font-weight:700;color:var(--bleu);font-size:.9rem}
+.temoignage .auteur span{font-weight:400;color:var(--clair);display:block;font-size:.82rem}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.contact-info{display:flex;flex-direction:column;gap:1.5rem}
+.info-item{display:flex;gap:1rem;align-items:flex-start}
+.info-item .ic{width:44px;height:44px;min-width:44px;border-radius:10px;background:var(--bleu);color:#fff;display:flex;align-items:center;justify-content:center}
+.info-item h4{font-size:.95rem;color:var(--bleu);margin-bottom:.2rem}
+.info-item p{color:var(--clair);font-size:.9rem}
+form{display:flex;flex-direction:column;gap:1rem}
+form input,form textarea,form select{padding:.85rem 1rem;border:1px solid #d1d1d1;border-radius:8px;font-family:inherit;font-size:.95rem;background:#fff;transition:border-color .2s}
+form input:focus,form textarea:focus,form select:focus{outline:none;border-color:var(--bleu-clair)}
+form textarea{min-height:120px;resize:vertical}
+footer{background:var(--bleu);color:rgba(255,255,255,.8);padding:3rem 2rem 1.5rem}
+.footer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:2rem}
+footer h4{color:#fff;margin-bottom:1rem;font-size:1rem}
+footer p{font-size:.9rem;line-height:1.8}
+footer ul{list-style:none}
+footer ul li{margin-bottom:.5rem}
+footer ul a{font-size:.9rem;transition:color .2s}
+footer ul a:hover{color:var(--accent)}
+.footer-bottom{max-width:1100px;margin:2rem auto 0;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.15);text-align:center;font-size:.82rem;color:rgba(255,255,255,.5)}
+@media(max-width:768px){
+nav ul{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--bleu);padding:1rem 2rem;gap:1rem}
+nav ul.open{display:flex}
+.menu-btn{display:block}
+.hero-inner{grid-template-columns:1fr;text-align:center}
+.hero p{margin-left:auto;margin-right:auto}
+.hero .btn-secondary{margin-left:0;margin-top:.5rem}
+.hero-img{max-height:300px;object-fit:cover}
+.about-grid,.contact-grid{grid-template-columns:1fr}
+.about-img{max-height:350px;object-fit:cover}
+.footer-inner{grid-template-columns:1fr}
+.chiffres{grid-template-columns:repeat(3,1fr);gap:.5rem}
+}
+</style>
+<style id="safety">*{opacity:1!important;transform:none!important;visibility:visible!important;animation-delay:0s!important;transition:none!important;}</style></head>
+<body>
+
+<nav>
+  <a href="#accueil" class="logo">Rebond<span>Pro</span></a>
+  <button class="menu-btn" onclick="document.querySelector('nav ul').classList.toggle('open')" aria-label="Menu"><i class="fas fa-bars"></i></button>
+  <ul>
+    <li><a href="#accueil" onclick="fermerMenu()">Accueil</a></li>
+    <li><a href="#services" onclick="fermerMenu()">Services</a></li>
+    <li><a href="#methode" onclick="fermerMenu()">Méthode</a></li>
+    <li><a href="#apropos" onclick="fermerMenu()">À propos</a></li>
+    <li><a href="#contact" onclick="fermerMenu()">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="accueil">
+  <div class="hero-inner">
+    <div>
+      <h1>Retrouvez le chemin vers <span>l'emploi</span> qui vous correspond</h1>
+      <p>Rebond Pro vous accompagne à chaque étape de votre retour à l'emploi : bilan de compétences, stratégie de recherche, préparation aux entretiens et intégration en entreprise. Un accompagnement humain, concret et personnalisé.</p>
+      <a href="#contact" class="btn btn-primary">Prendre rendez-vous</a>
+      <a href="#services" class="btn btn-secondary">Découvrir nos services</a>
+    </div>
+    <img src="https://picsum.photos/seed/rebond-emploi/600/450.jpg" alt="Conseil en retour à l'emploi" class="hero-img">
+  </div>
+</section>
+
+<section class="section" id="services">
+  <p class="section-label">Nos services</p>
+  <h2>Un accompagnement sur mesure à chaque étape</h2>
+  <p>Chaque parcours de retour à l'emploi est unique. Nous proposons des prestations modulables pour répondre précisément à vos besoins, que vous soyez en reconversion, en recherche active ou en reprise d'activité après une longue pause.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="icon"><i class="fas fa-compass"></i></div>
+      <h3>Bilan de compétences approfondi</h3>
+      <p>Nous réalisons un état des lieux complet de vos savoir-faire, savoir-être et motivations. Ce bilan permet d'identifier vos atouts transférables, de clarifier votre projet professionnel et de définir un plan d'action réaliste. Durée moyenne : 3 à 5 séances de 2 heures.</p>
+    </div>
+    <div class="service-card">
+      <div class="icon"><i class="fas fa-file-alt"></i></div>
+      <h3>Création de CV et lettre de motivation</h3>
+      <p>Nous ne nous contentons pas de mettre en forme vos expériences. Nous construisons avec vous un CV stratégique qui met en valeur vos réalisations concrètes et vos compétences clés. Chaque lettre de motivation est rédigée sur mesure pour le poste visé, en adoptant le ton adapté au secteur.</p>
+    </div>
+    <div class="service-card">
+      <div class="icon"><i class="fas fa-search"></i></div>
+      <h3>Stratégie de recherche d'emploi</h3>
+      <p>Au-delà des offres publiées, nous vous apprenons à activer votre réseau professionnel, à démarcher les entreprises en candidature spontanée et à utiliser efficacement les plateformes comme LinkedIn, Indeed et Pôle Emploi. Nous définissons ensemble vos cibles prioritaires et un planning de démarchage hebdomadaire.</p>
+    </div>
+    <div class="service-card">
+      <div class="icon"><i class="fas fa-comments"></i></div>
+      <h3>Préparation aux entretiens d'embauche</h3>
+      <p>Simulation d'entretiens en conditions réelles avec retours détaillés. Nous travaillons votre posture, votre discours, la méthode STAR pour structurer vos exemples, et la gestion des questions difficiles (écart de carrière, salaire, motivations). Vous gagnez en confiance et en clarté.</p>
+    </div>
+    <div class="service-card">
+      <div class="icon"><i class="fas fa-laptop-code"></i></div>
+      <h3>Identité numérique professionnelle</h3>
+      <p>Audit et optimisation de votre profil LinkedIn, création d'un portfolio en ligne si nécessaire, conseils de visibilité sur les réseaux professionnels. Dans un marché où 87 % des recruteurs consultent les profils en ligne, une identité numérique soignée fait la différence.</p>
+    </div>
+    <div class="service-card">
+      <div class="icon"><i class="fas fa-handshake"></i></div>
+      <h3>Suivi post-intégration</h3>
+      <p>L'accompagnement ne s'arrête pas à la signature du contrat. Nous assurons un suivi pendant vos trois premiers mois en poste pour vous aider à vous intégrer, à gérer les premières évaluations et à consolider votre positionnement dans votre nouvel environnement professionnel.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="methode">
+  <p class="section-label">Notre méthode</p>
+  <h2>Quatre étapes pour un retour à l'emploi réussi</h2>
+  <p>Notre approche structurée a fait ses preuves auprès de plus de 800 personnes. Chaque étape est validée avant de passer à la suivante, pour avancer à votre rythme avec des résultats concrets.</p>
+  <div class="etapes">
+    <div class="etape">
+      <h3>Diagnostic initial</h3>
+      <p>Lors d'un premier entretien d'une heure et demie, nous analysons votre situation, vos contraintes, vos envies et vos freins éventuels. Cet échange permet de poser les bases d'un plan d'action personnalisé adapté à votre réalité.</p>
+    </div>
+    <div class="etape">
+      <h3>Construction du projet</h3>
+      <p>À partir du diagnostic, nous affinons votre orientation professionnelle. Nous vérifions la faisabilité de votre projet en croisant vos compétences avec les réalités du marché du travail dans votre secteur géographique.</p>
+    </div>
+    <div class="etape">
+      <h3>Action et démarchage</h3>
+      <p>Vous passez à l'action avec des outils performants et un planning précis. Nous vous accompagnons dans la mise en œuvre de votre stratégie : candidatures, relances, networking, et ajustements en temps réel selon les retours terrain.</p>
+    </div>
+    <div class="etape">
+      <h3>Concrétisation</h3>
+      <p>Préparation ciblée aux entretiens décrochés, négociation de la rémunération, aide à la prise de décision si plusieurs offres se présentent. L'objectif est que vous signiez un contrat aligné avec vos attentes et votre valeur.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="apropos">
+  <div class="about-grid">
+    <img src="https://picsum.photos/seed/conseiller-pro/500/660.jpg" alt="Sophie Marchand, fondatrice de Rebond Pro" class="about-img">
+    <div class="about-text">
+      <p class="section-label">À propos</p>
+      <h2>Une équipe passionnée par la réinsertion professionnelle</h2>
+      <p>Rebond Pro a été fondé en 2018 par Sophie Marchand, consultante en développement de carrière avec plus de 15 ans d'expérience en ressources humaines et en accompagnement individuel. Après avoir dirigé des services de recrutement en entreprise, elle a choisi de consacrer son expertise à ceux qui en ont le plus besoin.</p>
+      <p>Notre équipe compte aujourd'hui cinq conseillers certifiés, chacun spécialisé dans un secteur d'activité : industrie, tertiaire, santé, numérique et commerce. Cette spécialisation nous permet de vous offrir un accompagnement ancré dans les réalités concrètes de votre marché cible.</p>
+      <p>Nous travaillons en étroite collaboration avec Pôle Emploi, les missions locales, les OPCO et de nombreuses entreprises de la région Auvergne-Rhône-Alpes. Cette proximité avec l'écosystème de l'emploi nous donne une connaissance fine des opportunités disponibles et des attentes des recruteurs.</p>
+      <div class="chiffres">
+        <div class="chiffre">
+          <div class="nb">842</div>
+          <div class="lbl">Personnes accompagnées</div>
+        </div>
+        <div class="chiffre">
+          <div class="nb">76%</div>
+          <div class="lbl">Taux de retour à l'emploi</div>
+        </div>
+        <div class="chiffre">
+          <div class="nb">4.2</div>
+          <div class="lbl">Mois de durée moyenne</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <p class="section-label">Témoignages</p>
+  <h2>Ils ont retrouvé un emploi grâce à Rebond Pro</h2>
+  <p>Des parcours concrets, des résultats vérifiables. Voici ce que nos accompagnés disent de leur expérience avec nous.</p>
+  <div class="temoignages">
+    <div class="temoignage">
+      <div class="etoiles"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+      <blockquote>« Après deux ans de chômage et des dizaines de candidatures sans réponse, j'avais perdu confiance. En quatre séances avec Rebond Pro, mon CV a été complètement refondu et j'ai appris à démarcher différemment. J'ai reçu trois propositions d'entretien en trois semaines et j'ai signé un CDI en tant que chef de projet digital. »</blockquote>
+      <div class="auteur">Karim Bensaïd<span>Chef de projet digital — Lyon</span></div>
+    </div>
+    <div class="temoignage">
+      <div class="etoiles"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+      <blockquote>« Mère de trois enfants, je reprenais une activité professionnelle après huit ans d'interruption. L'équipe de Rebond Pro a su valoriser mes compétences parentales et associatives dans mon CV. La préparation aux entretiens m'a permis de répondre sereinement aux questions sur mon écart de carrière. Je suis aujourd'hui assistante administrative. »</blockquote>
+      <div class="auteur">Nathalie Roux<span>Assistante administrative — Saint-Étienne</span></div>
+    </div>
+    <div class="temoignage">
+      <div class="etoiles"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+      <blockquote>« À 54 ans, après un licenciement économique dans l'industrie, je pensais que c'était fini pour moi. Le bilan de compétences m'a ouvert les yeux sur mes compétences transférables vers la logistique. Trois mois plus tard, je suis responsable d'entrepôt dans une PME dynamique. Merci pour votre patience et votre professionnalisme. »</blockquote>
+      <div class="auteur">Jean-Pierre Dufresne<span>Responsable d'entrepôt — Clermont-Ferrand</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <p class="section-label">Contact</p>
+  <h2>Commençons par un échange de 30 minutes, gratuit et sans engagement</h2>
+  <p>Cet appel découverte nous permet de comprendre votre situation et de vous proposer l'accompagnement le plus adapté. Aucune obligation de suite.</p>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="info-item">
+        <div class="ic"><i class="fas fa-map-marker-alt"></i></div>
+        <div>
+          <h4>Adresse</h4>
+          <p>24 Rue de la République<br>69002 Lyon, France</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="ic"><i class="fas fa-phone"></i></div>
+        <div>
+          <h4>Téléphone</h4>
+          <p>04 72 10 38 45</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="ic"><i class="fas fa-envelope"></i></div>
+        <div>
+          <h4>Email</h4>
+          <p>contact@rebondpro.fr</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="ic"><i class="fas fa-clock"></i></div>
+        <div>
+          <h4>Horaires</h4>
+          <p>Lundi au vendredi : 8h30 – 18h00<br>Samedi : sur rendez-vous</p>
+        </div>
+      </div>
+    </div>
+    <form id="form-contact" onsubmit="envoyerFormulaire(event)">
+      <input type="text" name="nom" placeholder="Votre nom complet" required>
+      <input type="email" name="email" placeholder="Votre adresse email" required>
+      <input type="tel" name="tel" placeholder="Votre numéro de téléphone">
+      <select name="situation" required>
+        <option value="" disabled selected>Votre situation actuelle</option>
+        <option value="chomage">Au chômage — moins de 6 mois</option>
+        <option value="chomage-long">Au chômage — plus de 6 mois</option>
+        <option value="reconversion">En reconversion professionnelle</option>
+        <option value="reprise">Reprise d'activité après interruption</option>
+        <option value="licenciement">Licenciement économique</option>
+        <option value="autre">Autre situation</option>
+      </select>
+      <textarea name="message" placeholder="Décrivez brièvement votre situation et vos objectifs..." required></textarea>
+      <button type="submit" class="btn btn-primary" style="text-align:center">Envoyer ma demande</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <h4>RebondPro</h4>
+      <p>Cabinet de conseil en retour à l'emploi basé à Lyon. Nous accompagnons les demandeurs d'emploi de la région Auvergne-Rhône-Alpes dans leur recherche de poste avec une approche humaine, structurée et orientée résultats. Organisme certifié Qualiopi depuis 2019.</p>
+    </div>
+    <div>
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#methode">Méthode</a></li>
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Coordonnées</h4>
+      <ul>
+        <li><i class="fas fa-map-marker-alt" style="width:20px;color:var(--accent)"></i> 24 Rue de la République, 69002 Lyon</li>
+        <li><i class="fas fa-phone" style="width:20px;color:var(--accent)"></i> 04 72 10 38 45</li>
+        <li><i class="fas fa-envelope" style="width:20px;color:var(--accent)"></i> contact@rebondpro.fr</li>
+        <li><i class="fab fa-linkedin" style="width:20px;color:var(--accent)"></i> linkedin.com/company/rebondpro</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2025 Rebond Pro — Tous droits réservés — SIRET 842 715 369 00012 — Certifié Qualiopi</div>
+</footer>
+
+<script>
+function fermerMenu(){document.querySelector('nav ul').classList.remove('open')}
+document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var t=document.querySelector(this.getAttribute('href'));if(t){t.scrollIntoView({behavior:'smooth',block:'start'})}})});
+function envoyerFormulaire(e){e.preventDefault();var f=e.target;var btn=f.querySelector('button[type="submit"]');btn.textContent='Demande envoyée !';btn.style.background='#2D8B4E';btn.disabled=true;setTimeout(function(){btn.textContent='Envoyer ma demande';btn.style.background='';btn.disabled=false;f.reset()},3000)}
+</script>
+</body>
+</html>
